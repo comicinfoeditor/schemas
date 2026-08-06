@@ -5,5 +5,9 @@
 	"ignorePaths": [
 		"./.gitignore"
 	],
-	"words": ["comicinfoeditor"]
+	"words": [
+		"comicinfoeditor",
+		"GTIN",
+		"vitest"
+	]
 }

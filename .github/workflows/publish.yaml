@@ -22,8 +22,9 @@ jobs:
       - name: Install dependencies
         run: pnpm install --frozen-lockfile
 
-      - name: Build
-        run: pnpm build
+      - run: pnpm typecheck
+      - run: pnpm test
 
-      - name: Publish to npm
-        run: pnpm publish
+      - run: pnpm build
+
+      - run: pnpm publish

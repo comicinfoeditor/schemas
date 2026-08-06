@@ -1,3 +1,1 @@
-export interface Example {
-	value: boolean;
-}
+export * from "@/schemas/common/gs1.js";

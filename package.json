@@ -1,12 +1,27 @@
 {
 	"name": "@comicinfoeditor/schemas",
-	"version": "0.0.2",
-	"main": "dist/index.js",
+	"version": "0.0.3",
+	"main": "./dist/index.js",
+	"types": "./dist/index.d.ts",
+	"exports": {
+		".": {
+			"types": "./dist/index.d.ts",
+			"import": "./dist/index.js"
+		}
+	},
+	"files": [
+		"dist",
+		"README.md"
+	],
 	"scripts": {
-		"build": "tsc",
+		"build": "tsc -p tsconfig.build.json",
 		"dev": "tsc --watch",
 		"format": "prettier --cache --write .",
-		"lint": "eslint --cache"
+		"lint": "eslint --cache",
+		"test": "vitest run",
+		"test:watch": "vitest",
+		"test:coverage": "vitest run --coverage",
+		"typecheck": "tsc --noEmit"
 	},
 	"devEngines": {
 		"packageManager": {
@@ -24,14 +39,20 @@
 		"node": ">=24"
 	},
 	"type": "module",
+	"peerDependencies": {
+		"zod": "^4.4.3"
+	},
 	"devDependencies": {
 		"@eslint/js": "^10.0.1",
 		"@types/node": "^26.1.2",
+		"@vitest/coverage-v8": "^4.1.10",
 		"eslint": "^10.8.0",
 		"eslint-config-prettier": "^10.1.8",
 		"prettier": "^3.9.6",
 		"typescript": "^6.0.3",
-		"typescript-eslint": "^8.66.0"
+		"typescript-eslint": "^8.66.0",
+		"vitest": "^4.1.10",
+		"zod": "^4.4.3"
 	},
 	"repository": {
 		"type": "git",
