@@ -1,0 +1,36 @@
+{
+	"name": "@comicinfoeditor/schemas",
+	"version": "0.0.2",
+	"main": "dist/index.js",
+	"scripts": {
+		"build": "tsc",
+		"dev": "tsc --watch",
+		"format": "prettier --cache --write .",
+		"lint": "eslint --cache"
+	},
+	"devEngines": {
+		"packageManager": {
+			"name": "pnpm",
+			"version": "^11.19.0",
+			"onFail": "download"
+		},
+		"runtime": {
+			"name": "node",
+			"version": "^24.0.0",
+			"onFail": "download"
+		}
+	},
+	"engines": {
+		"node": ">=24"
+	},
+	"type": "module",
+	"devDependencies": {
+		"@eslint/js": "^10.0.1",
+		"@types/node": "^26.1.2",
+		"eslint": "^10.8.0",
+		"eslint-config-prettier": "^10.1.8",
+		"prettier": "^3.9.6",
+		"typescript": "^6.0.3",
+		"typescript-eslint": "^8.66.0"
+	}
+}

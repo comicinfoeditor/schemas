@@ -1,0 +1,10 @@
+.github/
+.eslintcache
+.prettierignore
+.prettierrc
+.vscode/
+cspell.json
+eslint.config.mjs
+README.md
+src/
+tsconfig.json
