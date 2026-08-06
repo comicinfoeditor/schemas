@@ -6,8 +6,11 @@
 		"./.gitignore"
 	],
 	"words": [
+		"comicinfo",
 		"comicinfoeditor",
 		"GTIN",
+		"Penciller",
+		"stringbool",
 		"vitest"
 	]
 }
