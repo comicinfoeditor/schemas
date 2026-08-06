@@ -4,19 +4,21 @@ on:
   push:
     tags:
       - "v*"
+  workflow_dispatch:
 
 permissions:
   contents: read
   id-token: write
 
 jobs:
-  build-and-publish:
+  publish:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v7
       - uses: pnpm/setup@v2
         with:
           cache: true
+          install: false
 
       - name: Install dependencies
         run: pnpm install --frozen-lockfile
