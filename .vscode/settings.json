@@ -8,5 +8,8 @@
 		"https://json-schema.org/": true,
 		"https://developer.microsoft.com/json-schemas/": true,
 		"https://raw.githubusercontent.com/streetsidesoftware/cspell/main/cspell.schema.json": true
+	},
+	"[yaml]": {
+		"editor.defaultFormatter": "redhat.vscode-yaml"
 	}
 }
