@@ -28,3 +28,5 @@ jobs:
       - run: pnpm build
 
       - run: pnpm publish
+        env:
+          NPM_CONFIG_PROVENANCE: true
