@@ -29,22 +29,62 @@ export const LanguageISO = z
 	.transform((v) => v.trim());
 export type LanguageISO = z.infer<typeof LanguageISO>;
 
-export const CoerceToNumber = z
+export const StringifiedInteger = z
 	.string()
-	.transform((v) => Number(v.trim()))
-	.refine((v) => !isNaN(v) && isFinite(v), {
-		error: (e) => `Invalid Number "${String(e.input)}"`,
-	});
-export type CoerceToNumber = z.infer<typeof CoerceToNumber>;
+	.transform((v) => v.trim())
+	.pipe(
+		z
+			.string()
+			.refine(
+				(v) => {
+					const n = Number(v);
+					return Number.isInteger(n) && !Number.isNaN(n);
+				},
+				{
+					error: (e) => `Invalid Integer "${String(e.input)}"`,
+				},
+			)
+			.regex(/^-?[\d]+$/, {
+				error: (e) => `Invalid Integer "${String(e.input)}"`,
+			}),
+	);
+export type StringifiedInteger = z.infer<typeof StringifiedInteger>;
 
-export const CoerceToInteger = z
+export const StringifiedNumber = z
 	.string()
-	.transform((v) => Number(v.trim()))
-	.refine((v) => !isNaN(v) && isFinite(v) && Number.isInteger(v), {
-		error: (e) => `Invalid Integer "${String(e.input)}"`,
-	})
-	.pipe(z.int32());
-export type CoerceToInteger = z.infer<typeof CoerceToInteger>;
+	.transform((v) => v.trim())
+	.pipe(
+		z
+			.string()
+			.refine(
+				(v) => {
+					const n = Number(v);
+					return !Number.isNaN(n) && Number.isFinite(n);
+				},
+				{
+					error: (e) => `Invalid Number "${String(e.input)}"`,
+				},
+			)
+			.regex(/^-?[\d]+(\.\d+)?$/, {
+				error: (e) => `Invalid Number "${String(e.input)}"`,
+			}),
+	);
+export type StringifiedNumber = z.infer<typeof StringifiedNumber>;
 
-export const CommunityRating = CoerceToNumber.pipe(z.number().min(0).max(5).multipleOf(0.01));
+export const CommunityRating = StringifiedNumber.pipe(
+	z.string().refine((v) => {
+		const n = Number(v);
+
+		if (n < 0 && n > 5) {
+			return false;
+		}
+
+		if (n.toString().includes(".")) {
+			const decimalPlaces = n.toString().split(".")[1] ?? "";
+			return decimalPlaces.length <= 2;
+		}
+
+		return true;
+	}),
+);
 export type CommunityRating = z.infer<typeof CommunityRating>;

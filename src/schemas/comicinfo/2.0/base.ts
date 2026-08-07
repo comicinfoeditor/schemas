@@ -1,109 +1,92 @@
 import { GTIN, ISBN13 } from "@/schemas/common/gs1.js";
 import { z } from "zod";
-import { EnumAgeRating, EnumComicPageType, EnumManga, EnumYesNo } from "./enums.js";
-import { CoerceToInteger, CommunityRating, LanguageISO, ListOfNames, ListOfURLs } from "./other.js";
-
-const ComicPageInfo = z.strictObject({
-	/** Page/Image number */
-	Image: CoerceToInteger,
-	Type: z.union([
-		z.array(EnumComicPageType).default(["Story"]),
-		EnumComicPageType.default("Story"),
-	]),
-	/** Whether the image is a double-page spread */
-	DoublePage: z.stringbool().default(false),
-	/** Image file size, nominally in bytes */
-	ImageSize: CoerceToInteger.default(0),
-	/** Application-defined page key */
-	Key: z.string().optional(),
-	/** Bookmark information used by compatible readers */
-	Bookmark: z.string().optional(),
-	/** Image width in pixels, or -1 when unknown */
-	ImageWidth: CoerceToInteger.default(-1),
-	/** Image height in pixels, or -1 when unknown */
-	ImageHeight: CoerceToInteger.default(-1),
-});
+import { EnumAgeRating, EnumManga, EnumYesNo } from "./enums.js";
+import {
+	CommunityRating,
+	LanguageISO,
+	ListOfNames,
+	ListOfURLs,
+	StringifiedInteger,
+} from "./other.js";
 
 export const ComicInfo20 = z.strictObject({
-	Title: z.string().optional(),
-	Series: z.string().optional(),
-	Number: z.string().optional(),
-	Count: CoerceToInteger.default(-1).optional(),
-	Volume: CoerceToInteger.default(-1).optional(),
+	Title: z.object({ "#text": z.string() }).optional(),
+	Series: z.object({ "#text": z.string() }).optional(),
+	Number: z.object({ "#text": z.string() }).optional(),
+	Count: z.object({ "#text": StringifiedInteger }).optional(),
+	Volume: z.object({ "#text": StringifiedInteger }).optional(),
 
 	/** Alternate or crossover series title */
-	AlternateSeries: z.string().optional(),
+	AlternateSeries: z.object({ "#text": z.string() }).optional(),
 	/** Number within the alternate series */
-	AlternateNumber: z.string().optional(),
+	AlternateNumber: z.object({ "#text": z.string() }).optional(),
 	/** Total books in the alternate series, or -1 when unknown */
-	AlternateCount: CoerceToInteger.default(-1).optional(),
+	AlternateCount: z.object({ "#text": StringifiedInteger }).optional(),
 
-	Summary: z.string().optional(),
-	Review: z.string().optional(),
+	Summary: z.object({ "#text": z.string() }).optional(),
+	Review: z.object({ "#text": z.string() }).optional(),
 
 	/** Free-text application or provenance notes */
-	Notes: z.string().optional(),
-	Year: CoerceToInteger.default(-1).optional(),
-	Month: CoerceToInteger.default(-1).optional(),
-	Day: CoerceToInteger.default(-1).optional(),
+	Notes: z.object({ "#text": z.string() }).optional(),
+	Year: z.object({ "#text": StringifiedInteger }).optional(),
+	Month: z.object({ "#text": StringifiedInteger }).optional(),
+	Day: z.object({ "#text": StringifiedInteger }).optional(),
 	/** Conventionally comma-separated */
-	Writer: ListOfNames.optional(),
+	Writer: z.object({ "#text": ListOfNames }).optional(),
 	/** Conventionally comma-separated */
-	Penciller: ListOfNames.optional(),
+	Penciller: z.object({ "#text": ListOfNames }).optional(),
 	/** Conventionally comma-separated */
-	Inker: ListOfNames.optional(),
+	Inker: z.object({ "#text": ListOfNames }).optional(),
 	/** Conventionally comma-separated */
-	Colorist: ListOfNames.optional(),
+	Colorist: z.object({ "#text": ListOfNames }).optional(),
 	/** Conventionally comma-separated */
-	Letterer: ListOfNames.optional(),
+	Letterer: z.object({ "#text": ListOfNames }).optional(),
 	/** Conventionally comma-separated */
-	CoverArtist: ListOfNames.optional(),
+	CoverArtist: z.object({ "#text": ListOfNames }).optional(),
 	/** Conventionally comma-separated */
-	Editor: ListOfNames.optional(),
+	Editor: z.object({ "#text": ListOfNames }).optional(),
 	/** Conventionally comma-separated */
-	Translator: ListOfNames.optional(),
+	Translator: z.object({ "#text": ListOfNames }).optional(),
 
-	Publisher: z.string().optional(),
-	Imprint: z.string().optional(),
+	Publisher: z.object({ "#text": z.string() }).optional(),
+	Imprint: z.object({ "#text": z.string() }).optional(),
 
 	/** Conventionally comma-separated */
-	Genre: ListOfNames.optional(),
+	Genre: z.object({ "#text": ListOfNames }).optional(),
 	/** Conventionally comma-separated */
-	Tags: ListOfNames.optional(),
+	Tags: z.object({ "#text": ListOfNames }).optional(),
 
 	/** Conventionally space-separated */
-	Web: ListOfURLs.optional(),
-	PageCount: CoerceToInteger.optional(),
+	Web: z.object({ "#text": ListOfURLs }).optional(),
+	PageCount: z.object({ "#text": StringifiedInteger }).optional(),
 	/** Language code; BCP 47 is recommended */
-	LanguageISO: LanguageISO.optional(),
+	LanguageISO: z.object({ "#text": LanguageISO }).optional(),
 	/** Original binding or presentation format */
-	Format: z.string().optional(),
-	BlackAndWhite: EnumYesNo.default("Unknown").optional(),
-	Manga: EnumManga.default("Unknown").optional(),
+	Format: z.object({ "#text": z.string() }).optional(),
+	BlackAndWhite: z.object({ "#text": EnumYesNo }).optional(),
+	Manga: z.object({ "#text": EnumManga }).optional(),
 
 	/** Conventionally comma-separated */
-	Characters: ListOfNames.optional(),
+	Characters: z.object({ "#text": ListOfNames }).optional(),
 	/** Conventionally comma-separated */
-	Teams: ListOfNames.optional(),
+	Teams: z.object({ "#text": ListOfNames }).optional(),
 	/** Conventionally comma-separated */
-	Locations: ListOfNames.optional(),
-	MainCharacterOrTeam: z.string().optional(),
+	Locations: z.object({ "#text": ListOfNames }).optional(),
+	MainCharacterOrTeam: z.object({ "#text": z.string() }).optional(),
 
 	/** Free-text information about the scan */
-	ScanInformation: z.string().optional(),
+	ScanInformation: z.object({ "#text": z.string() }).optional(),
 
 	/** Story arc or reading-order name(s), conventionally comma-separated */
-	StoryArc: ListOfNames.optional(),
+	StoryArc: z.object({ "#text": ListOfNames }).optional(),
 	/** Conventionally comma-separated */
-	StoryArcNumber: ListOfNames.optional(),
+	StoryArcNumber: z.object({ "#text": ListOfNames }).optional(),
 
 	/** Conventionally comma-separated */
-	SeriesGroup: ListOfNames.optional(),
-	AgeRating: EnumAgeRating.default("Unknown").optional(),
-	/** Page-level metadata */
-	Pages: z.array(ComicPageInfo).optional(),
-	CommunityRating: CommunityRating.optional(),
+	SeriesGroup: z.object({ "#text": ListOfNames }).optional(),
+	AgeRating: z.object({ "#text": EnumAgeRating }).optional(),
+	CommunityRating: z.object({ "#text": CommunityRating }).optional(),
 
-	GTIN: z.union([ISBN13, GTIN]).optional(),
+	GTIN: z.object({ "#text": z.union([ISBN13, GTIN]) }).optional(),
 });
 export type ComicInfo20 = z.infer<typeof ComicInfo20>;

@@ -24,18 +24,3 @@ export const EnumAgeRating = z.enum([
 	"X18+",
 ]);
 export type EnumAgeRating = z.infer<typeof EnumAgeRating>;
-
-export const EnumComicPageType = z.enum([
-	"FrontCover",
-	"InnerCover",
-	"Roundup",
-	"Story",
-	"Advertisement",
-	"Editorial",
-	"Letters",
-	"Preview",
-	"BackCover",
-	"Other",
-	"Deleted",
-]);
-export type EnumComicPageType = z.infer<typeof EnumComicPageType>;
