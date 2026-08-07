@@ -9,7 +9,7 @@ import {
 	StringifiedInteger,
 } from "./other.js";
 
-export const ComicInfo20 = z.strictObject({
+export const ComicInfo20 = z.object({
 	Title: z.object({ "#text": z.string() }).optional(),
 	Series: z.object({ "#text": z.string() }).optional(),
 	LocalizedSeries: z.object({ "#text": z.string() }).optional(),
