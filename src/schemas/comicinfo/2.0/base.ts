@@ -12,6 +12,8 @@ import {
 export const ComicInfo20 = z.strictObject({
 	Title: z.object({ "#text": z.string() }).optional(),
 	Series: z.object({ "#text": z.string() }).optional(),
+	LocalizedSeries: z.object({ "#text": z.string() }).optional(),
+	SeriesSort: z.object({ "#text": z.string() }).optional(),
 	Number: z.object({ "#text": z.string() }).optional(),
 	Count: z.object({ "#text": StringifiedInteger }).optional(),
 	Volume: z.object({ "#text": StringifiedInteger }).optional(),
@@ -47,6 +49,8 @@ export const ComicInfo20 = z.strictObject({
 	Editor: z.object({ "#text": ListOfNames }).optional(),
 	/** Conventionally comma-separated */
 	Translator: z.object({ "#text": ListOfNames }).optional(),
+	/** Conventionally comma-separated */
+	Other: z.object({ "#text": ListOfNames }).optional(),
 
 	Publisher: z.object({ "#text": z.string() }).optional(),
 	Imprint: z.object({ "#text": z.string() }).optional(),

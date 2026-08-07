@@ -7,6 +7,8 @@ describe("schemas/comicinfo/2.0", () => {
 			ComicInfo20.parse({
 				Title: { "#text": "The Last Signal" },
 				Series: { "#text": "Sentinel Protocol" },
+				LocalizedSeries: { "#text": "Sentinel Protocol" },
+				SeriesSort: { "#text": "Sentinel Protocol" },
 				Number: { "#text": "7" },
 				Count: { "#text": "12" },
 				Volume: { "#text": "2" },
@@ -31,6 +33,7 @@ describe("schemas/comicinfo/2.0", () => {
 				Letterer: { "#text": "Northstar Lettering" },
 				CoverArtist: { "#text": "Tariq Nasser, Pia Laurent" },
 				Editor: { "#text": "Sofia Chen" },
+				Other: { "#text": "Sofia Chen" },
 				Publisher: { "#text": "Northstar Comics" },
 				Imprint: { "#text": "Parallax" },
 				Genre: { "#text": "Science-Fiction, Space Opera, Thriller" },
@@ -66,6 +69,8 @@ describe("schemas/comicinfo/2.0", () => {
 			ComicInfo20.parse({
 				Title: { "#text": "Moonlit Vow" },
 				Series: { "#text": "Foxfire Academy" },
+				LocalizedSeries: { "#text": "Foxfire Academy" },
+				SeriesSort: { "#text": "Foxfire Academy" },
 				Number: { "#text": "18" },
 				Count: { "#text": "24" },
 				Volume: { "#text": "1" },
@@ -90,6 +95,8 @@ describe("schemas/comicinfo/2.0", () => {
 				Letterer: { "#text": "Kana Typeworks" },
 				CoverArtist: { "#text": "Aiko Mori" },
 				Editor: { "#text": "Mina Takahashi" },
+				Other: { "#text": "Mina Takahashi" },
+
 				Publisher: { "#text": "Hoshikawa Publishing" },
 				Imprint: { "#text": "Silver Petal" },
 				Genre: { "#text": "Shonen, Fantasy, School Life, Mystery" },
@@ -125,6 +132,8 @@ describe("schemas/comicinfo/2.0", () => {
 			ComicInfo20.parse({
 				Title: { "#text": "Cities After Midnight" },
 				Series: { "#text": "Midnight Atlas Quarterly" },
+				LocalizedSeries: { "#text": "Midnight Atlas Quarterly" },
+				SeriesSort: { "#text": "Midnight Atlas Quarterly" },
 				Number: { "#text": "2026-Summer" },
 				Count: { "#text": "4" },
 				Volume: { "#text": "2026" },
@@ -149,6 +158,8 @@ describe("schemas/comicinfo/2.0", () => {
 				Letterer: { "#text": "Common Thread Lettering" },
 				CoverArtist: { "#text": "Ravi Sen" },
 				Editor: { "#text": "Leonie Hart, Daniel Brooks" },
+				Other: { "#text": "Leonie Hart, Daniel Brooks" },
+
 				Publisher: { "#text": "Atlas House Press" },
 				Imprint: { "#text": "Night Map Editions" },
 				Genre: { "#text": "Anthology, Magical Realism, Urban Fantasy, Speculative Fiction" },
@@ -177,7 +188,7 @@ describe("schemas/comicinfo/2.0", () => {
 					"#text":
 						"A cohesive anthology with three distinct visual identities. Its framing story turns the collection into more than a set of shorts, and the production design rewards close reading.",
 				},
-			}),
+			} satisfies ComicInfo20),
 		).toBeTypeOf("object");
 	});
 });
